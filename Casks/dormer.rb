@@ -7,15 +7,20 @@ cask "dormer" do
   desc "Notch app for MacBooks: music, calendar, shelf, companion and more"
   homepage "https://dormernotch.com/"
 
-  # Tag GitHub « v35 » = numéro de build, titre « Dormer 0.6.1 » = version affichée
+  # Tag GitHub « v35 » = numéro de build, titre « Dormer 0.6.1 » = version affichée.
+  # Toutes les publications : la « dernière » reste la passerelle, gardée pour les anciennes copies.
   livecheck do
     url :url
-    strategy :github_latest do |json|
-      build = json["tag_name"]&.delete_prefix("v")
-      shown = json["name"]&.delete_prefix("Dormer ")&.strip
-      next if build.blank? || shown.blank?
+    strategy :github_releases do |json|
+      json.filter_map do |release|
+        next if release["draft"] || release["prerelease"]
 
-      "#{shown},#{build}"
+        build = release["tag_name"]&.delete_prefix("v")
+        shown = release["name"]&.delete_prefix("Dormer ")&.strip
+        next if shown.blank? || !build&.match?(/\A\d+\z/)
+
+        "#{shown},#{build}"
+      end
     end
   end
 
