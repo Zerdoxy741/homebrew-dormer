@@ -1,6 +1,6 @@
 cask "dormer" do
-  version "1.1,45"
-  sha256 "854b77852b5b9434ec453fbfa6598205a9e91e0d9774a933a1a2beb15ed0eecc"
+  version "1.1.1,47"
+  sha256 "b5f90f95587c0b73a8b2d1e2667f21123c752f5ee8403802f06f9a6c6b2dd217"
 
   url "https://github.com/Zerdoxy741/dormer/releases/download/v#{version.csv.second}/Dormer-#{version.csv.first}.zip"
   name "Dormer"
